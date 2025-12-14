@@ -1,21 +1,34 @@
-export function fetchMenuItemsAndHandleMenuClick(menuId, urlId, info) {
-    chrome.storage.sync.get('menuItems', (result) => {
-        if (chrome.runtime.lastError) {
-            console.error('Error loading menu items from storage:', chrome.runtime.lastError.message);
-            fetchMenuItemsFromFile(menuId, urlId, info);
+import { getMenuItems, applyEncoding } from '../utils.js';
+
+export async function fetchMenuItemsAndHandleMenuClick(menuId, urlId, info) {
+    try {
+        const menuItems = await getMenuItems();
+        if (menuItems) {
+            handleMenuClick(menuItems, menuId, urlId, info);
         } else {
-            const menuItems = result.menuItems;
-            if (menuItems) {
-                handleMenuClick(menuItems, menuId, urlId, info);
-            }
+            console.error('No menu items found in storage');
         }
-    });
+    } catch (error) {
+        console.error('Error loading menu items from storage:', error);
+    }
 }
 
 function handleMenuClick(menuItems, menuId, urlId, info) {
-    const menuItem = menuItems.find(item => item.id === menuId);
+    // Validate menuItems structure
+    if (!Array.isArray(menuItems)) {
+        console.error('Menu items is not an array:', menuItems);
+        return;
+    }
+    
+    const menuItem = menuItems.find(item => item && item.id === menuId);
     if (menuItem) {
-        const url = menuItem.urls.find(url => url.id === urlId);
+        // Validate urls array exists
+        if (!menuItem.urls || !Array.isArray(menuItem.urls)) {
+            console.error('Menu item has no valid urls array:', menuItem);
+            return;
+        }
+        
+        const url = menuItem.urls.find(url => url && url.id === urlId);
         if (url) {
             handleUrlAction(url, info);
         } else {
@@ -27,30 +40,39 @@ function handleMenuClick(menuItems, menuId, urlId, info) {
 }
 
 function handleUrlAction(url, info) {
+    // Validate url object
+    if (!url || !url.url || !info || !info.selectionText) {
+        console.error('Invalid url object or info:', { url, info });
+        return;
+    }
+    
     let alteredText = info.selectionText;
-    if (url.encodings) {
+    
+    // Apply replacements first (before encoding)
+    if (url.replace && typeof url.replace === 'object') {
+        Object.entries(url.replace).forEach(([search, replace]) => {
+            alteredText = alteredText.replaceAll(search, replace);
+        });
+    }
+    
+    // Apply encodings
+    if (url.encodings && Array.isArray(url.encodings)) {
         url.encodings.forEach(encoding => {
             alteredText = applyEncoding(alteredText, encoding);
         });
     }
 
-    if (url.replace) {
-        Object.entries(url.replace).forEach(([search, replace]) => {
-            alteredText = alteredText.replaceAll(search, replace);
-        });
-    }
-
     const fullUrl = url.url + alteredText;
-    chrome.tabs.create({ url: fullUrl });
-}
-
-function applyEncoding(text, encoding) {
-    switch (encoding) {
-        case "urlencode":
-            return encodeURIComponent(text);
-        case "base64":
-            return btoa(text);
-        default:
-            return text;
+    
+    // Validate final URL to prevent dangerous protocols
+    try {
+        const urlObj = new URL(fullUrl);
+        if (urlObj.protocol === 'javascript:' || urlObj.protocol === 'data:' || urlObj.protocol === 'vbscript:') {
+            console.error('Dangerous protocol detected, aborting:', urlObj.protocol);
+            return;
+        }
+        chrome.tabs.create({ url: fullUrl });
+    } catch (e) {
+        console.error('Invalid URL generated:', fullUrl, e);
     }
 }

@@ -3,154 +3,1056 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WEB Multi-tool - Options</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com">    <title>Web Multi-tool - Configuration</title>
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="codemirror/lib/codemirror.css">
     <link rel="stylesheet" href="codemirror/addon/lint/lint.css">
+    <style>
+        /* Custom CodeMirror syntax highlighting */
+        .cm-string { color: #34d399 !important; }
+        .cm-property { color: #a78bfa !important; }
+        .cm-atom { color: #06b6d4 !important; }
+        .cm-number { color: #f59e0b !important; }
+        .cm-variable { color: #a78bfa !important; }
+        .cm-error { color: #f87171 !important; background: rgba(239, 68, 68, 0.2) !important; }
+    </style>
     <script src="codemirror/lib/codemirror.js"></script>
     <script src="codemirror/addon/lint/jsonlint.js"></script>
     <script src="codemirror/mode/javascript/javascript.js"></script>
     <script src="codemirror/addon/lint/lint.js"></script>
     <script src="codemirror/addon/lint/json-lint.js"></script>
 
-
     <style>
-        h1 {
-            text-align: center;
+        /* Color Palette */
+        :root {
+            --space-dark: #0a0e27;
+            --space-darker: #050810;
+            --space-purple: #1a0033;
+            --space-accent: #7c3aed;
+            --space-accent-light: #a78bfa;
+            --space-cyan: #06b6d4;
+            --space-cyan-dark: #0891b2;
+            --text-primary: #e0e7ff;
+            --text-secondary: #a5b4fc;
+            --border-color: #312e81;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
         }
-        .container {
-            max-width: calc(100vw - 40px); /* Adjust the pixel value as per your needs */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .CodeMirror {
-            height: 800px;
+
+        body {
+            font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+            background: linear-gradient(135deg, var(--space-darker) 0%, var(--space-dark) 50%, var(--space-purple) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated starfield background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            font-size: 12px;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 60px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 50px 50px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 10px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 5s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            background: rgba(5, 8, 16, 0.6);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.5));
+        }
+
+        .github-link {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(26, 0, 51, 0.6);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .github-link:hover {
+            border-color: var(--space-accent-light);
+            transform: translateY(-2px) rotate(360deg);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+        }
+
+        .github-link svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--space-accent-light);
+            transition: fill 0.3s ease;
+        }
+
+        .github-link:hover svg {
+            fill: var(--space-cyan);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--space-accent-light), var(--space-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: rgba(26, 0, 51, 0.4);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Status Message */
+        #statusMessage {
+            display: none;
+            margin: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        #statusMessage.alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: var(--success);
+            color: var(--success);
+        }
+
+        #statusMessage.alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-left-color: var(--danger);
+            color: var(--danger);
+        }
+
+        #statusMessage.alert-info {
+            background: rgba(6, 182, 212, 0.1);
+            border-left-color: var(--space-cyan);
+            color: var(--space-cyan);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            background: rgba(5, 8, 16, 0.3);
+            gap: 0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            color: var(--space-accent-light);
+            background: rgba(124, 58, 237, 0.05);
+        }
+
+        .tab-button.active {
+            color: var(--space-accent-light);
+            border-bottom-color: var(--space-accent);
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Editor */
+        .editor-wrapper {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .CodeMirror {
+            height: 600px;
+            font-size: 13px;
+            font-family: 'Courier New', 'Monaco', monospace;
+            background: var(--space-dark) !important;
+            color: var(--text-primary) !important;
+        }
+
+        .CodeMirror-gutters {
+            background: rgba(5, 8, 16, 0.6) !important;
+            border-right: 1px solid var(--border-color) !important;
+        }
+
+        .CodeMirror-linenumber {
+            color: var(--text-secondary) !important;
+        }
+
+        .CodeMirror-cursor {
+            border-left-color: var(--space-accent) !important;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--space-accent), var(--space-accent-light));
+            color: white;
+            border-color: var(--space-accent);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--space-accent-light);
+            border-color: var(--space-accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(124, 58, 237, 0.3);
+        }
+
+        /* Documentation */
+        .docs-content h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--space-accent-light);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .docs-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .docs-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--space-cyan);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .docs-content p {
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .docs-content ol, .docs-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .docs-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .docs-content pre {
+            background: var(--space-darker);
+            color: var(--space-cyan);
+            padding: 1.25rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .docs-content code {
+            background: var(--space-darker);
+            color: var(--space-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: 'Courier New', 'Monaco', monospace;
+        }
+
+        .docs-content strong {
+            color: var(--space-accent-light);
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: rgba(6, 182, 212, 0.1);
+            border-left: 4px solid var(--space-cyan);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .info-box p {
+            margin: 0;
+            color: var(--space-cyan);
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(26, 0, 51, 0.4);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            border-color: var(--space-accent);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--space-accent-light);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .project-status.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .project-status.coming-soon {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .project-link {
+            display: inline-block;
+            color: var(--space-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--space-cyan);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .project-link:hover {
+            background: var(--space-cyan);
+            color: var(--space-dark);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid var(--border-color);
+            background: rgba(5, 8, 16, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-link {
+            color: var(--space-accent-light);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--space-cyan);
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        .footer-emoji {
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            color: #ef4444;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .support-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .support-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .support-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(124, 58, 237, 0.2);
+            border: 1px solid var(--space-accent);
+            border-radius: 6px;
+            color: var(--space-accent-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .support-link:hover {
+            background: var(--space-accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Roadmap Section */
+        .roadmap-section {
+            margin-top: 2rem;
+        }
+
+        .roadmap-section h3 {
+            color: var(--space-cyan);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            background: rgba(26, 0, 51, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--space-accent);
+            transition: width 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--space-accent);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .feature-item:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .feature-item strong {
+            display: block;
+            color: var(--space-accent-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .feature-item.status-planned::after {
+            content: 'PLANNED';
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-item.status-research::after {
+            content: 'RESEARCH';
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--space-cyan);
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-item.status-idea::after {
+            content: 'IDEA';
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--space-accent-light);
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .CodeMirror {
+                height: 400px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .tab-button {
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>WEB Multi-tool</h1>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-                <h2>Your menu JSON</h2>
-                <textarea id="jsonDisplay" rows="30" cols="80" class="form-control"></textarea><br>
-                <button id="saveButton" class="btn btn-primary">Save</button>
-                <button id="importButton" class="btn btn-primary">Import</button>
-                <button id="exportButton" class="btn btn-primary">Export</button>
-                <input type="file" id="fileInput" style="display: none;">
+    <div class="page-wrapper">
+        <div class="header">
+            <a href="https://github.com/Apacalpa/Web-Multitool" target="_blank" class="github-link" title="View on GitHub">
+                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+            </a>
+            <div class="header-content">
+                <img src="/icons/icon48.png" alt="Web Multi-tool Icon" class="header-icon">
+                <h1>WEB MULTI-TOOL</h1>
             </div>
-            <div class="col-md-6">
-                <h2>How to Create Your Own Menus</h2>
-<p>Follow these steps to create your own menus:</p>
-<ol>
-    <li>Create a JSON file with the following structure:</li>
-</ol>
-<pre>
-[
-    {
-        "id": "uniqueMenuId",
-        "title": "Menu Title",
-        "parentId": "parentMenuId", // Optional. If not provided, defaults to "mainMenu"
-        "urls": [
-            {
-                "id": "uniqueUrlId",
-                "name": "URL Name",
-                "url": "URL"
-            },
-            // More URLs...
-        ]
-    },
-    // More menus...
-]
-</pre>
-<p>Each object in the array represents a menu. The <strong>id</strong> is a unique identifier for the menu, and <strong>title</strong> is the name of the menu that will be displayed. The <strong>parentId</strong> is the ID of the parent menu. If not provided, the menu will be a child of the main menu. The <strong>urls</strong> array contains objects that represent the items in the menu. Each item has an <strong>id</strong>, a <strong>name</strong> that will be displayed, and a <strong>url</strong> that will be opened when the item is clicked.</p>
-<ol start="2">
-    <li>Upload the JSON file to the options page of the Chrome extension. The extension will load the menus defined in the JSON file and display them in the context menu.</li>
-</ol>
-<p>Please note that the URLs in the JSON file should be in the format expected by the Chrome extension. For example, if the extension expects URLs to be encoded in a certain way, users should encode their URLs in the same way in their JSON file.</p>
-<h2>Creating Nested Menus (Submenus)</h2>
-<p>To create a submenu, you need to specify the <strong>parentId</strong> property in your menu object. The <strong>parentId</strong> should be the <strong>id</strong> of the parent menu under which you want to create the submenu.</p>
+            <p>Configuration Hub</p>
+        </div>
 
-<p>Here's an example:</p>
-<pre>
-[
-    {
-        "id": "parentMenu",
-        "title": "Parent Menu",
-        "urls": []
-    },
-    {
-        "id": "childMenu",
-        "title": "Child Menu",
-        "parentId": "parentMenu",
-        "urls": [
-            {
-                "id": "urlId1",
-                "name": "URL Name 1",
-                "url": "URL 1"
-            },
-            // More URLs...
-        ]
-    },
-    // More menus...
-]
-</pre>
-<p>In this example, "Child Menu" is a submenu of "Parent Menu". The <strong>parentId</strong> of "Child Menu" is set to the <strong>id</strong> of "Parent Menu". This creates a hierarchical relationship between the two menus.</p>
+        <div class="container">
+            <div class="main-card">
+                <div id="statusMessage" role="alert"></div>
+                
+                <!-- Tab Navigation -->
+                <div class="tab-nav">
+                    <button class="tab-button active" data-tab="editor">Editor</button>
+                    <button class="tab-button" data-tab="docs">Documentation</button>
+                    <button class="tab-button" data-tab="development">Development</button>
+                </div>
 
-<p>You can create multiple levels of nested menus by continuing to specify the <strong>parentId</strong> property for each submenu. Just make sure that the parent menu for each submenu is defined earlier in the JSON file.</p>
+                <!-- Editor Tab -->
+                <div id="editor" class="tab-content active">
+                    <h2>Configuration Editor</h2>
+                    <div class="editor-wrapper">
+                        <textarea id="jsonDisplay" rows="30" cols="80"></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button id="saveButton" class="btn btn-success">Save Configuration</button>
+                        <button id="importButton" class="btn btn-primary">Import JSON</button>
+                        <button id="exportButton" class="btn btn-secondary">Export JSON</button>
+                        <input type="file" id="fileInput" style="display: none;" accept=".json">
+                    </div>
+                </div>
 
-<p>Remember, if the <strong>parentId</strong> property is not provided for a menu, it will be a child of the main menu.</p>
-<h2>Using Encodings and Replace in JSON</h2>
-<p>In the JSON structure for creating menus, you can specify encodings and replacements for each URL item. Here's how it works:</p>
+                <!-- Documentation Tab -->
+                <div id="docs" class="tab-content docs-content">
+                    <h2>Quick Start Guide</h2>
+                    <p>Create custom context menus by editing the JSON configuration. Your menus will appear when you right-click selected text on any webpage.</p>
 
-<h3>Encodings</h3>
-<p>The <strong>"encodings"</strong> property is an array that specifies the encodings to be applied to the selected text before it's inserted into the URL. The encodings are applied in the order they appear in the array.</p>
+                    <h2>Basic Structure</h2>
+                    <p>Each menu is defined as a JSON object with the following properties:</p>
+                    <pre>[
+  {
+    "id": "uniqueMenuId",
+    "title": "Menu Title",
+    "parentId": "mainMenu",
+    "urls": [
+      {
+        "id": "uniqueUrlId",
+        "name": "Display Name",
+        "url": "https://example.com/search?q="
+      }
+    ]
+  }
+]</pre>
 
-<p>For now, the encodings are <strong>"urlencode"</strong> and <strong>"base64"</strong>. This means that the selected text can be URL encoded, and/or be base64 encoded.</p>
+                    <div class="info-box">
+                        <p><strong>Tip:</strong> The <code>parentId</code> is optional. If omitted, the menu becomes a child of the main "Web Multi-tool" menu.</p>
+                    </div>
 
-<h3>Replace</h3>
-<p>The <strong>"replace"</strong> property is an object that specifies the replacements to be made in the selected text before it's inserted into the URL. Each key-value pair in the object represents a replacement, where the key is the string to be replaced, and the value is the string to replace it with.</p>
+                    <h3>Required Fields</h3>
+                    <ul>
+                        <li><strong>id</strong> - Unique identifier for the menu</li>
+                        <li><strong>title</strong> - Display name in the context menu</li>
+                        <li><strong>urls</strong> - Array of URL items (can be empty for parent menus)</li>
+                    </ul>
 
-<p>For example, the replace object is <strong>{"=": ""}</strong>. This means that all equals signs in the selected text will be removed before it's inserted into the URL.</p>
+                    <h3>URL Item Fields</h3>
+                    <ul>
+                        <li><strong>id</strong> - Unique identifier for the URL</li>
+                        <li><strong>name</strong> - Display text for the menu item</li>
+                        <li><strong>url</strong> - Base URL (selected text is appended)</li>
+                        <li><strong>encodings</strong> - Optional: Array of encoding types</li>
+                        <li><strong>replace</strong> - Optional: Object with find/replace pairs</li>
+                    </ul>
 
-<h2>Example</h2>
-<p>Here's an example based on a JSON file:</p>
-<pre>
-[
-    {
-        "id": "Abuse",
-        "title": "Reputation",
-        "urls": []
-    },
-    {
-        "id": "Info",
-        "title": "Information",
-        "urls": []
-    },
-    {
-        "id": "IPAbuse",
-        "title": "IP Abuse",
-        "parentId": "Abuse",
-        "urls": [
-            {
-                "id": "vt",
-                "name": "Virus Total",
-                "encodings": ["urlencode","base64"],
-                "replace": {"=": ""},
-                "url": "https://www.virustotal.com/gui/search/"
-            },
-            // More URLs...
-        ]
-    },
-    // More menus...
-]
-</pre>
-<p>In this example, there are three menus: "Reputation", "Information", and "IP Abuse". The "IP Abuse" menu is a submenu of the "Reputation" menu. The "IP Abuse" menu contains a URL item that opens "https://www.virustotal.com/gui/search/" when clicked. The selected text will be URL encoded, base64 encoded, and all equals signs will be removed before it's inserted into the URL.</p>
+                    <h2>Creating Nested Menus</h2>
+                    <p>Build hierarchical menu structures using the <code>parentId</code> property:</p>
+                    <pre>[
+  {
+    "id": "tools",
+    "title": "Analysis Tools",
+    "urls": []
+  },
+  {
+    "id": "iptools",
+    "title": "IP Analysis",
+    "parentId": "tools",
+    "urls": [
+      {
+        "id": "vt",
+        "name": "VirusTotal",
+        "url": "https://www.virustotal.com/gui/search/"
+      }
+    ]
+  }
+]</pre>
 
+                    <h2>Text Processing</h2>
+                    
+                    <h3>Encodings</h3>
+                    <p>Apply transformations to selected text before appending to URL:</p>
+                    <ul>
+                        <li><strong>urlencode</strong> - URL encode special characters</li>
+                        <li><strong>base64</strong> - Base64 encode the text</li>
+                    </ul>
+
+                    <h3>Replacements</h3>
+                    <p>Find and replace text patterns using a key-value object:</p>
+                    <pre>{
+  "id": "search",
+  "name": "Custom Search",
+  "url": "https://example.com?q=",
+  "encodings": ["urlencode", "base64"],
+  "replace": {
+    "=": "",
+    " ": "+"
+  }
+}</pre>
+                    <p><em>Processing order: Replacements are applied first, then encodings.</em></p>
+
+                    <h2>Complete Example</h2>
+                    <pre>[
+  {
+    "id": "security",
+    "title": "Security Tools",
+    "urls": []
+  },
+  {
+    "id": "iplookup",
+    "title": "IP Lookup",
+    "parentId": "security",
+    "urls": [
+      {
+        "id": "vt",
+        "name": "VirusTotal",
+        "url": "https://www.virustotal.com/gui/search/"
+      },
+      {
+        "id": "abuse",
+        "name": "AbuseIPDB",
+        "url": "https://www.abuseipdb.com/check/"
+      }
+    ]
+  },
+  {
+    "id": "hash",
+    "title": "Hash Lookup",
+    "parentId": "security",
+    "urls": [
+      {
+        "id": "vthash",
+        "name": "VirusTotal Hash",
+        "url": "https://www.virustotal.com/gui/file/"
+      }
+    ]
+  }
+]</pre>
+
+                    <div class="info-box">
+                        <p><strong>Security Note:</strong> URLs with dangerous protocols (javascript:, data:, vbscript:) are automatically blocked.</p>
+                    </div>
+
+                    <h2>Import and Export</h2>
+                    <ul>
+                        <li><strong>Import:</strong> Load a JSON configuration file from your computer</li>
+                        <li><strong>Export:</strong> Save your current configuration as a JSON file</li>
+                        <li><strong>Save:</strong> Store changes to browser storage (syncs across devices)</li>
+                    </ul>
+                </div>
+
+                <!-- Development Tab -->
+                <div id="development" class="tab-content">
+                    <h2>Roadmap & Feature List</h2>
+                    <p>The future of Web Multi-tool - help shape what comes next!</p>
+                    
+                    <div class="roadmap-section">
+                        <h3>🎯 Phase 1: Visual Configuration (Q1 2026)</h3>
+                        <div class="feature-list">
+                            <div class="feature-item status-planned">
+                                <strong>Visual Menu Builder</strong>
+                                <p>Drag-and-drop interface to create folders and menu items without touching JSON. Live preview of your context menu.</p>
+                            </div>
+                            <div class="feature-item status-planned">
+                                <strong>Template Library</strong>
+                                <p>Pre-built menu items you can enable with one click: Social Media Pack, Developer Tools, Shopping, Translation, and more.</p>
+                            </div>
+                            <div class="feature-item status-planned">
+                                <strong>Menu Item Wizard</strong>
+                                <p>Step-by-step form to create new menu items. Test before saving with built-in preview.</p>
+                            </div>
+                        </div>
+
+                        <h3>🚀 Phase 2: Smart Features (Q2 2026)</h3>
+                        <div class="feature-list">
+                            <div class="feature-item status-research">
+                                <strong>Quick Actions Panel</strong>
+                                <p>Recently used items at the top. Star your favorites. See usage statistics for most clicked searches.</p>
+                            </div>
+                            <div class="feature-item status-research">
+                                <strong>Smart Suggestions</strong>
+                                <p>AI-powered suggestions based on your usage patterns. "We noticed you search on Twitter a lot, want to add Instagram too?"</p>
+                            </div>
+                            <div class="feature-item status-research">
+                                <strong>Bulk Operations</strong>
+                                <p>Select multiple items (comma-separated IPs, domains, etc.) and search them all at once.</p>
+                            </div>
+                        </div>
+
+                        <h3>💡 Phase 3: Power User Tools (Q3 2026)</h3>
+                        <div class="feature-list">
+                            <div class="feature-item status-idea">
+                                <strong>Advanced Text Tools</strong>
+                                <p>One-click text transformations: uppercase/lowercase, remove formatting, word count, case converter, text-to-speech.</p>
+                            </div>
+                            <div class="feature-item status-idea">
+                                <strong>Link Utilities</strong>
+                                <p>Expand shortened URLs, archive pages with Wayback Machine, check if sites are down, reverse image search.</p>
+                            </div>
+                            <div class="feature-item status-idea">
+                                <strong>Multi-Language Support</strong>
+                                <p>Quick translate, dictionary lookups, and localized menu options for international users.</p>
+                            </div>
+                        </div>
+
+                        <h3>🌟 Future Ideas (Backlog)</h3>
+                        <div class="feature-list">
+                            <div class="feature-item status-idea">
+                                <strong>Theme Customization</strong>
+                                <p>Dark/light mode toggle, custom color schemes, compact/comfortable density options.</p>
+                            </div>
+                            <div class="feature-item status-idea">
+                                <strong>Keyboard Shortcuts</strong>
+                                <p>Assign hotkeys to your favorite searches. Press Ctrl+Shift+V for instant VirusTotal lookup.</p>
+                            </div>
+                            <div class="feature-item status-idea">
+                                <strong>Export Reports</strong>
+                                <p>Save your search history and investigation results as JSON, CSV, or PDF.</p>
+                            </div>
+                            <div class="feature-item status-idea">
+                                <strong>Community Presets</strong>
+                                <p>Browse and install configurations shared by other users. One-click setup for specific workflows.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 2rem;">
+                        <p><strong>Want to contribute?</strong> Check out the <a href="https://github.com/Apacalpa/Web-Multitool" target="_blank" style="color: var(--space-cyan);">GitHub repository</a> or suggest features on our issues page!</p>
+                    </div>
+
+                    <hr style="border: 1px solid var(--border-color); margin: 3rem 0;">
+
+                    <h2>My Other Projects</h2>
+                    <p>Check out more tools and projects:</p>
+                    <div id="projects-list" class="projects-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text">
+                Crafted with <span class="footer-emoji">♥</span> and way too much caffeine by 
+                <a href="https://apacalpa.com" target="_blank" class="footer-link">Apacalpa</a>
+            </p>
+            <p class="footer-text" style="font-size: 0.8rem; opacity: 0.7;">
+                // Because copying and pasting is so 2010
+            </p>
+            
+            <div class="support-section">
+                <p class="footer-text" style="font-size: 0.9rem; margin-bottom: 0.5rem;">
+                    Like this extension? Support the project:
+                </p>
+                <div class="support-links">
+                    <a href="https://ko-fi.com/apacalpa" target="_blank" class="support-link">Ko-fi</a>
+                    <a href="https://paypal.me/apacalpa" target="_blank" class="support-link">PayPal</a>
+                    <a href="https://github.com/sponsors/Apacalpa" target="_blank" class="support-link">GitHub Sponsors</a>
+                </div>
             </div>
         </div>
     </div>
+
     <script src="options.js" type="module"></script>
+    <script src="tabs.js"></script>
+    <script src="projects-loader.js"></script>
 </body>
 </html>

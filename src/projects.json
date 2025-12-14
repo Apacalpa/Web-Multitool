@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Web Multi-tool",
+    "description": "Customize context menus for faster investigations",
+    "url": "https://github.com/Apacalpa/Web-Multitool",
+    "status": "active"
+  },
+  {
+    "name": "Your Next Project",
+    "description": "Add your next exciting project here",
+    "url": "#",
+    "status": "coming-soon"
+  }
+]

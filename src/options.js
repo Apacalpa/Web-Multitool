@@ -1,10 +1,12 @@
+import { getMenuItems, saveMenuItems, validateMenuItems, sendMessageToBackground } from './utils.js';
+
 document.addEventListener('DOMContentLoaded', function () {
     const jsonDisplay = document.getElementById('jsonDisplay');
     const saveButton = document.getElementById('saveButton');
     const importButton = document.getElementById('importButton');
     const exportButton = document.getElementById('exportButton');
     const fileInput = document.getElementById('fileInput');
-    const linterOutput = document.getElementById('linterOutput');
+    const statusMessage = document.getElementById('statusMessage');
 
     const editor = CodeMirror.fromTextArea(document.getElementById('jsonDisplay'), {
         lineNumbers: true,
@@ -15,90 +17,124 @@ document.addEventListener('DOMContentLoaded', function () {
 
     
     // Function to fetch and display menuItems.json
-    function displayMenuItemsJSON() {
-        chrome.storage.sync.get('menuItems', (result) => {
-            if (chrome.runtime.lastError) {
-                console.error('Error loading menu items from storage:', chrome.runtime.lastError.message);
+    async function displayMenuItemsJSON() {
+        try {
+            const menuItems = await getMenuItems();
+            if (menuItems) {
+                const menuItemsJSON = JSON.stringify(menuItems, null, 2);
+                editor.setValue(menuItemsJSON);
             } else {
-                const menuItems = result.menuItems;
-                if (menuItems) {
-                    const menuItemsJSON = JSON.stringify(menuItems, null, 2);
-                    editor.setValue(menuItemsJSON);
-                } else {
-                    editor.setValue('No menu items found.');
-                    linterOutput.textContent = '';
-                    saveButton.disabled = false;
-                }
+                editor.setValue('[]');
+                showStatus('No menu items found. Add your configuration above.', 'info');
             }
-        });
+        } catch (error) {
+            console.error('Error loading menu items from storage:', error);
+            showStatus('Error loading menu items: ' + error.message, 'error');
+        }
+    }
+    
+    // Function to show status messages
+    function showStatus(message, type = 'success') {
+        statusMessage.textContent = message;
+        statusMessage.className = `alert alert-${type === 'error' ? 'danger' : type === 'info' ? 'info' : 'success'}`;
+        statusMessage.style.display = 'block';
+        
+        // Auto-hide after 5 seconds for success messages
+        if (type === 'success') {
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
     }
 
 
-    function saveMenuItemsJSON(jsonContent) {
+    async function saveMenuItemsJSON(jsonContent) {
         try {
+            // Parse JSON
             const parsedJSON = JSON.parse(jsonContent);
-            chrome.storage.sync.set({ 'menuItems': parsedJSON }, () => {
-                displayMenuItemsJSON();
-            });
+            
+            // Validate structure
+            const validation = validateMenuItems(parsedJSON);
+            if (!validation.valid) {
+                const errorMsg = 'Invalid menu configuration:\n\n' + validation.errors.join('\n');
+                showStatus(errorMsg, 'error');
+                console.error('Validation errors:', validation.errors);
+                return;
+            }
+            
+            // Save to storage
+            await saveMenuItems(parsedJSON);
+            await displayMenuItemsJSON();
+            showStatus('Menu configuration saved successfully!', 'success');
+            
+            // Notify background script
+            try {
+                await sendMessageToBackground({ refreshMenu: true });
+            } catch (error) {
+                console.error('Error notifying background script:', error);
+                showStatus('Saved, but failed to refresh menus. Try reloading the extension.', 'info');
+            }
         } catch (error) {
-            console.error('Error parsing JSON:', error);
-            alert('Invalid JSON format!');
+            if (error instanceof SyntaxError) {
+                showStatus('Invalid JSON format: ' + error.message, 'error');
+            } else {
+                showStatus('Error saving menu items: ' + error.message, 'error');
+            }
+            console.error('Error saving JSON:', error);
         }
     }
 
     function importMenuItemsJSON(file) {
         const reader = new FileReader();
-        reader.onload = function (event) {
+        reader.onload = async function (event) {
             try {
                 const importedJSON = event.target.result;
                 editor.setValue(importedJSON);
-                saveMenuItemsJSON(importedJSON);
+                await saveMenuItemsJSON(importedJSON);
             } catch (error) {
                 console.error('Error importing JSON:', error);
-                alert('Error importing JSON file.');
+                showStatus('Error importing JSON file: ' + error.message, 'error');
             }
         };
         reader.onerror = function () {
+            const errorMsg = reader.error ? reader.error.message : 'Unknown error';
             console.error('Error reading file:', reader.error);
-            alert('Error reading file.');
+            showStatus('Error reading file: ' + errorMsg, 'error');
         };
         reader.readAsText(file);
     }
 
-    function exportMenuItemsJSON() {
-        chrome.storage.sync.get('menuItems', (result) => {
-            if (chrome.runtime.lastError) {
-                console.error('Error loading menu items from storage:', chrome.runtime.lastError.message);
-                alert('Error exporting menu items. Please try again.');
+    async function exportMenuItemsJSON() {
+        let url;
+        try {
+            const menuItems = await getMenuItems();
+            if (menuItems) {
+                const menuItemsJSON = JSON.stringify(menuItems, null, 2);
+                const blob = new Blob([menuItemsJSON], { type: 'application/json' });
+                url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'menuItems.json';
+                a.click();
+                showStatus('Menu configuration exported successfully!', 'success');
             } else {
-                const menuItems = result.menuItems;
-                if (menuItems) {
-                    const menuItemsJSON = JSON.stringify(menuItems, null, 2);
-                    const blob = new Blob([menuItemsJSON], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'menuItems.json';
-                    a.click();
-                    URL.revokeObjectURL(url);
-                } else {
-                    alert('No menu items to export.');
-                }
+                showStatus('No menu items to export.', 'info');
             }
-        });
-    }
-
-    function sendMessageToBackground() {
-        chrome.runtime.sendMessage({ refreshMenu: true }, (response) => {
-            console.log('Message sent to background script');
-        });
+        } catch (error) {
+            console.error('Error exporting menu items:', error);
+            showStatus('Error exporting menu items: ' + error.message, 'error');
+        } finally {
+            // Clean up blob URL
+            if (url) {
+                setTimeout(() => URL.revokeObjectURL(url), 100);
+            }
+        }
     }
     
     displayMenuItemsJSON();
 
     saveButton.addEventListener('click', function () {
         saveMenuItemsJSON(editor.getValue());
-        sendMessageToBackground();
     });
 
     importButton.addEventListener('click', function () {

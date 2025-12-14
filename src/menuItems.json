@@ -1,48 +1,222 @@
 [
   {
-    "id": "Abuse",
-    "title": "Reputation",
+    "id": "search",
+    "title": "Search",
     "urls": []
   },
   {
-    "id": "Info",
-    "title": "Information",
+    "id": "translate",
+    "title": "Translate & Define",
     "urls": []
   },
   {
-    "id": "CyberChef",
-    "title": "CyberChef",
+    "id": "text",
+    "title": "Text Tools",
     "urls": []
   },
   {
-    "id": "EventError",
-    "title": "Event ID/Error code",
+    "id": "security",
+    "title": "Security & Privacy",
+    "urls": []
+  },
+  {
+    "id": "dev",
+    "title": "Developer Tools",
+    "urls": []
+  },
+  {
+    "id": "social",
+    "title": "Social Media",
+    "urls": []
+  },
+  {
+    "id": "shopping",
+    "title": "Shopping & Reviews",
+    "urls": []
+  },
+  {
+    "id": "searchEngines",
+    "title": "Search Engines",
+    "parentId": "search",
     "urls": [
       {
-        "id": "errorinfo",
-        "name": "Microsoft Error Info",
-        "url": "https://login.microsoftonline.com/error?code="
+        "id": "google",
+        "name": "Google",
+        "url": "https://www.google.com/search?q="
       },
       {
-        "id": "eventinfo",
-        "name": "Event ID Info",
-        "url": "https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventid="
+        "id": "duckduckgo",
+        "name": "DuckDuckGo",
+        "url": "https://duckduckgo.com/?q="
+      },
+      {
+        "id": "bing",
+        "name": "Bing",
+        "url": "https://www.bing.com/search?q="
+      },
+      {
+        "id": "brave",
+        "name": "Brave Search",
+        "url": "https://search.brave.com/search?q="
       }
     ]
   },
   {
-    "id": "Other",
-    "title": "Other",
-    "urls": []
-  },
-  {
-    "id": "IPAbuse",
-    "title": "IP Abuse",
-    "parentId": "Abuse",
+    "id": "searchMedia",
+    "title": "Media & Content",
+    "parentId": "search",
     "urls": [
       {
-        "id": "vt",
-        "name": "Virus Total",
+        "id": "youtube",
+        "name": "YouTube",
+        "url": "https://www.youtube.com/results?search_query="
+      },
+      {
+        "id": "reddit",
+        "name": "Reddit",
+        "url": "https://www.reddit.com/search/?q="
+      },
+      {
+        "id": "wikipedia",
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/"
+      },
+      {
+        "id": "imdb",
+        "name": "IMDb",
+        "url": "https://www.imdb.com/find?q="
+      },
+      {
+        "id": "maps",
+        "name": "Google Maps",
+        "url": "https://www.google.com/maps/search/"
+      }
+    ]
+  },
+  {
+    "id": "searchImages",
+    "title": "Image Search",
+    "parentId": "search",
+    "urls": [
+      {
+        "id": "googleimages",
+        "name": "Google Images",
+        "url": "https://www.google.com/search?tbm=isch&q="
+      },
+      {
+        "id": "tineye",
+        "name": "TinEye Reverse",
+        "url": "https://tineye.com/search?url="
+      },
+      {
+        "id": "pinterest",
+        "name": "Pinterest",
+        "url": "https://www.pinterest.com/search/pins/?q="
+      }
+    ]
+  },
+  {
+    "id": "translateLang",
+    "title": "Translation",
+    "parentId": "translate",
+    "urls": [
+      {
+        "id": "googletranslate",
+        "name": "Google Translate",
+        "url": "https://translate.google.com/?text="
+      },
+      {
+        "id": "deepl",
+        "name": "DeepL Translate",
+        "url": "https://www.deepl.com/translator#en/auto/"
+      }
+    ]
+  },
+  {
+    "id": "dictionary",
+    "title": "Dictionary",
+    "parentId": "translate",
+    "urls": [
+      {
+        "id": "merriamwebster",
+        "name": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/"
+      },
+      {
+        "id": "urbandictionary",
+        "name": "Urban Dictionary",
+        "url": "https://www.urbandictionary.com/define.php?term="
+      },
+      {
+        "id": "thesaurus",
+        "name": "Thesaurus",
+        "url": "https://www.thesaurus.com/browse/"
+      }
+    ]
+  },
+  {
+    "id": "textEncode",
+    "title": "Encode & Decode",
+    "parentId": "text",
+    "urls": [
+      {
+        "id": "base64encode",
+        "name": "Base64 Encode",
+        "url": "https://gchq.github.io/CyberChef/#recipe=To_Base64('A-Za-z0-9%2B/%3D')&input=",
+        "encodings": ["base64"]
+      },
+      {
+        "id": "base64decode",
+        "name": "Base64 Decode",
+        "url": "https://gchq.github.io/CyberChef/#recipe=From_Base64('A-Za-z0-9%2B/%3D',true,false)&input=",
+        "encodings": ["base64"]
+      },
+      {
+        "id": "urlencode",
+        "name": "URL Encode",
+        "url": "https://gchq.github.io/CyberChef/#recipe=URL_Encode(true)&input=",
+        "encodings": ["base64"]
+      },
+      {
+        "id": "hexdecode",
+        "name": "Hex Decode",
+        "url": "https://gchq.github.io/CyberChef/#recipe=From_Hex('Auto')&input=",
+        "encodings": ["base64"]
+      },
+      {
+        "id": "ccmagic",
+        "name": "CyberChef Magic",
+        "encodings": ["urlencode","base64"],
+        "replace": {"=": ""},
+        "url": "https://cyberchef.org/#recipe=Magic(3,false,false,'')&input="
+      }
+    ]
+  },
+  {
+    "id": "textFormat",
+    "title": "Text Formatting",
+    "parentId": "text",
+    "urls": [
+      {
+        "id": "wordcount",
+        "name": "Word Counter",
+        "url": "https://wordcounter.net/?text="
+      },
+      {
+        "id": "removeformatting",
+        "name": "Remove Formatting",
+        "url": "https://www.textfixer.com/tools/remove-text-formatting.php?text="
+      }
+    ]
+  },
+  {
+    "id": "securityIP",
+    "title": "IP Lookup",
+    "parentId": "security",
+    "urls": [
+      {
+        "id": "virustotal",
+        "name": "VirusTotal",
         "url": "https://www.virustotal.com/gui/search/"
       },
       {
@@ -51,69 +225,31 @@
         "url": "https://www.abuseipdb.com/check/"
       },
       {
-        "id": "greynoise",
-        "name": "GreyNoise",
-        "url": "https://viz.greynoise.io/ip/"
-      },
-      {
-        "id": "xforce",
-        "name": "IBM X-Force",
-        "url": "https://exchange.xforce.ibmcloud.com/ip/"
-      },
-      {
-        "id": "talos",
-        "name": "Cisco Talos",
-        "url": "https://www.talosintelligence.com/reputation_center/lookup?search="
-      },
-      {
         "id": "shodan",
         "name": "Shodan",
         "url": "https://www.shodan.io/host/"
       },
       {
-        "id": "projecthoneypot",
-        "name": "Project Honey Pot",
-        "url": "https://www.projecthoneypot.org/ip_"
+        "id": "whois",
+        "name": "WHOIS Lookup",
+        "url": "https://www.whois.com/whois/"
       },
       {
-        "id": "feodotracker",
-        "name": "Feodo Tracker",
-        "url": "https://feodotracker.abuse.ch/browse/host/"
+        "id": "greynoise",
+        "name": "GreyNoise",
+        "url": "https://viz.greynoise.io/ip/"
       }
     ]
   },
   {
-    "id": "IPInfo",
-    "title": "IP Info",
-    "parentId": "Info",
-    "urls": [
-      { "id": "whois", "name": "WHOIS", "url": "https://www.whois.com/whois/" },
-      {
-        "id": "domaintools",
-        "name": "DomainTools",
-        "url": "https://whois.domaintools.com/"
-      }
-    ]
-  },
-  {
-    "id": "HashRep",
-    "title": "Hash Reputation (SHA256)",
-    "parentId": "Abuse",
+    "id": "securityHash",
+    "title": "Hash Lookup",
+    "parentId": "security",
     "urls": [
       {
-        "id": "vt",
-        "name": "Virus Total",
-        "url": "https://www.virustotal.com/gui/search/"
-      },
-      {
-        "id": "xforce",
-        "name": "XForce",
-        "url": "https://exchange.xforce.ibmcloud.com/malware/"
-      },
-      {
-        "id": "talos",
-        "name": "Talos",
-        "url": "https://www.talosintelligence.com/talos_file_reputation?s="
+        "id": "vthash",
+        "name": "VirusTotal Hash",
+        "url": "https://www.virustotal.com/gui/file/"
       },
       {
         "id": "bazaar",
@@ -123,24 +259,29 @@
     ]
   },
   {
-    "id": "DomainRep",
-    "title": "Domain Reputation",
-    "parentId": "Abuse",
+    "id": "securityDomain",
+    "title": "Domain & URL Check",
+    "parentId": "security",
     "urls": [
       {
-        "id": "otx",
-        "name": "OTX",
-        "url": "https://otx.alienvault.com/indicator/domain/"
+        "id": "vturl",
+        "name": "VirusTotal URL",
+        "url": "https://www.virustotal.com/gui/url/"
       },
       {
-        "id": "vt",
-        "name": "Virus Total",
-        "url": "https://www.virustotal.com/gui/search/"
+        "id": "urlscan",
+        "name": "URLScan.io",
+        "url": "https://urlscan.io/search/#page.url%3A"
       },
       {
-        "id": "barracuda",
-        "name": "Barracuda",
-        "url": "https://www.barracudacentral.org/lookups/lookup-reputation?lookup_entry="
+        "id": "phishtank",
+        "name": "PhishTank",
+        "url": "https://phishtank.org/search.php?q="
+      },
+      {
+        "id": "urlexpand",
+        "name": "URL Expander",
+        "url": "https://checkshorturl.com/expand.php?u="
       },
       {
         "id": "urlhaus",
@@ -150,174 +291,205 @@
     ]
   },
   {
-    "id": "CryptoInfo",
-    "title": "Blockchain Address Info",
-    "parentId": "Other",
-    "urls": [
-      {
-        "id": "crypto",
-        "name": "Crypto Info",
-        "url": "https://www.blockchain.com/explorer/search?search="
-      }
-    ]
-  },
-  {
-    "id": "MACInfo",
-    "title": "MAC Address Info",
-    "parentId": "Other",
-    "urls": [
-      {
-        "id": "mac",
-        "name": "MAC Info",
-        "url": "https://maclookup.app/search/result?mac="
-      }
-    ]
-  },
-  {
-    "id": "UAInfo",
-    "title": "User Agent Info",
-    "parentId": "Other",
-    "urls": [
-      {
-        "id": "ua",
-        "name": "UA Info",
-        "url": "https://Henard.tech/ua-parser.html?ua="
-      }
-    ]
-  },
-  {
-    "id": "CVEInfo",
-    "title": "CVE Info",
-    "parentId": "Other",
+    "id": "securityOther",
+    "title": "Other Security",
+    "parentId": "security",
     "urls": [
       {
         "id": "cve",
-        "name": "CVE Info",
+        "name": "CVE Lookup",
         "url": "https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword="
+      },
+      {
+        "id": "crypto",
+        "name": "Blockchain Address",
+        "url": "https://www.blockchain.com/explorer/search?search="
+      },
+      {
+        "id": "torproject",
+        "name": "Tor Relay Check",
+        "url": "https://metrics.torproject.org/rs.html#search/"
       }
     ]
   },
   {
-    "id": "FileInfo",
-    "title": "File Info",
-    "parentId": "Other",
+    "id": "devGithub",
+    "title": "Code & Repository",
+    "parentId": "dev",
     "urls": [
       {
-        "id": "file",
-        "name": "File Info",
-        "url": "https://www.file.net/search.html?q=site:file.net+"
+        "id": "github",
+        "name": "GitHub",
+        "url": "https://github.com/search?q="
+      },
+      {
+        "id": "stackoverflow",
+        "name": "Stack Overflow",
+        "url": "https://stackoverflow.com/search?q="
+      },
+      {
+        "id": "npm",
+        "name": "NPM Package",
+        "url": "https://www.npmjs.com/search?q="
+      },
+      {
+        "id": "pypi",
+        "name": "PyPI Package",
+        "url": "https://pypi.org/search/?q="
       }
     ]
   },
   {
-    "id": "FileExtInfo",
-    "title": "File Extension Info",
-    "parentId": "Other",
+    "id": "devDocs",
+    "title": "Documentation",
+    "parentId": "dev",
     "urls": [
+      {
+        "id": "mdn",
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/search?q="
+      },
+      {
+        "id": "devdocs",
+        "name": "DevDocs",
+        "url": "https://devdocs.io/#q="
+      },
+      {
+        "id": "caniuse",
+        "name": "Can I Use",
+        "url": "https://caniuse.com/?search="
+      }
+    ]
+  },
+  {
+    "id": "devTools",
+    "title": "Dev Utilities",
+    "parentId": "dev",
+    "urls": [
+      {
+        "id": "jwt",
+        "name": "JWT Decode",
+        "url": "https://jwt.io/#debugger-io?token="
+      },
+      {
+        "id": "regex",
+        "name": "Regex Tester",
+        "url": "https://regex101.com/?regex=&text="
+      },
       {
         "id": "fileext",
         "name": "File Extension Info",
         "encodings": ["urlencode"],
         "replace": {".": ""},
         "url": "https://fileinfo.com/extension/"
+      },
+      {
+        "id": "mac",
+        "name": "MAC Address Lookup",
+        "url": "https://maclookup.app/search/result?mac="
+      },
+      {
+        "id": "ua",
+        "name": "User Agent Parser",
+        "url": "https://Henard.tech/ua-parser.html?ua="
       }
     ]
   },
   {
-    "id": "LOLBinLookup",
-    "title": "LOLBin Lookup",
-    "parentId": "Other",
+    "id": "socialPlatforms",
+    "title": "Social Networks",
+    "parentId": "social",
     "urls": [
       {
-        "id": "lolbin",
-        "name": "LOLBin Lookup",
-        "url": "https://lolbas-project.github.io/#"
+        "id": "twitter",
+        "name": "Twitter/X",
+        "url": "https://twitter.com/search?q="
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/search/results/all/?keywords="
+      },
+      {
+        "id": "instagram",
+        "name": "Instagram",
+        "url": "https://www.instagram.com/explore/tags/"
+      },
+      {
+        "id": "tiktok",
+        "name": "TikTok",
+        "url": "https://www.tiktok.com/search?q="
+      },
+      {
+        "id": "facebook",
+        "name": "Facebook",
+        "url": "https://www.facebook.com/search/top/?q="
       }
     ]
   },
   {
-    "id": "VPNInfo",
-    "title": "VPN Check",
-    "parentId": "Abuse",
-    "urls": [
-        {
-            "id": "iphub",
-            "name": "iphub",
-            "url": "https://iphub.info/?ip="
-        },
-        {
-            "id": "ip2location",
-            "name": "ip2location",
-            "url": "https://www.ip2location.com/demo/"
-        },
-        {
-            "id": "db-ip",
-            "name": "db-ip",
-            "url": "https://db-ip.com/"
-        },
-        {
-            "id": "torproject",
-            "name": "metrics.torproject",
-            "url": "https://metrics.torproject.org/rs.html#search/"
-        }
-    ]
-  },
-  {
-    "id": "EmailInfo",
-    "title": "Email Check",
-    "parentId": "Abuse",
-    "urls": [
-        {
-            "id": "EmailInfo-xforce",
-            "name": "XForce",
-            "url": "https://exchange.xforce.ibmcloud.com/url/"
-        },
-        {
-            "id": "EmailInfo-mxtoolbox",
-            "name": "mxtoolbox",
-            "url": "https://mxtoolbox.com/SuperTool.aspx?run=toolpage&action=blacklist:"
-        }
-    ]
-  },
-  {
-    "id": "CCMagic",
-    "title": "Magic",
-    "parentId": "CyberChef",
+    "id": "socialUsername",
+    "title": "Username Search",
+    "parentId": "social",
     "urls": [
       {
-        "id": "ccmagic",
-        "name": "CC Magic",
-        "encodings": ["urlencode","base64"],
-        "replace": {"=": ""},
-        "url": "https://cyberchef.org/#recipe=Magic(3,false,false,'')&input="
+        "id": "namechk",
+        "name": "Namechk",
+        "url": "https://namechk.com/"
+      },
+      {
+        "id": "namecheckr",
+        "name": "NameCheckr",
+        "url": "https://www.namecheckr.com/search/"
       }
     ]
   },
   {
-    "id": "CCDefang",
-    "title": "Defang Content",
-    "parentId": "CyberChef",
+    "id": "shoppingPrice",
+    "title": "Price Comparison",
+    "parentId": "shopping",
     "urls": [
       {
-        "id": "ccdefang",
-        "name": "CC Defang",
-        "encodings": ["urlencode","base64"],
-        "replace": {"=": ""},
-        "url": "https://cyberchef.org/#recipe=Defang_URL(true,true,true,'Valid%20domains%20and%20full%20URLs')Defang_IP_Addresses()URL_Decode()&input="
+        "id": "amazon",
+        "name": "Amazon",
+        "url": "https://www.amazon.com/s?k="
+      },
+      {
+        "id": "ebay",
+        "name": "eBay",
+        "url": "https://www.ebay.com/sch/i.html?_nkw="
+      },
+      {
+        "id": "walmart",
+        "name": "Walmart",
+        "url": "https://www.walmart.com/search?q="
+      },
+      {
+        "id": "aliexpress",
+        "name": "AliExpress",
+        "url": "https://www.aliexpress.com/wholesale?SearchText="
       }
     ]
   },
   {
-    "id": "CCResolveDomain",
-    "title": "Resolve Domain(s)",
-    "parentId": "CyberChef",
+    "id": "shoppingReviews",
+    "title": "Reviews & Info",
+    "parentId": "shopping",
     "urls": [
       {
-        "id": "ccresolvedomain",
-        "name": "CC Resolve Domain",
-        "encodings": ["urlencode","base64"],
-        "replace": {"=": ""},
-        "url": "https://gchq.github.io/CyberChef/#recipe=Find_/_Replace(%7B'option':'Simple%20string','string':'%2520'%7D,'%5C%5Cn',true,false,true,false)Fork('%5C%5Cn','%5C%5Cn',false)DNS_over_HTTPS('https://dns.google.com/resolve','A',false,false)JPath_expression('Answer%5B0%5D%5B%5C'name,data%5C'%5D','',true)Find_/_Replace(%7B'option':'Simple%20string','string':'.%22%22'%7D,'%20%3D%3E%20',true,false,true,false)Find_/_Replace(%7B'option':'Simple%20string','string':'%22'%7D,'',true,false,true,false)&input="
+        "id": "camelcamelcamel",
+        "name": "CamelCamelCamel",
+        "url": "https://camelcamelcamel.com/search?sq="
+      },
+      {
+        "id": "trustpilot",
+        "name": "Trustpilot",
+        "url": "https://www.trustpilot.com/search?query="
+      },
+      {
+        "id": "fakespot",
+        "name": "Fakespot",
+        "url": "https://www.fakespot.com/analyze?url="
       }
     ]
   }
